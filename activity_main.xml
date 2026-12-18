@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#FFF8F5">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:gravity="center_horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="跳一跳助手"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="#FF6B35"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="全自动识别距离 → 按压跳跃 → 自适应学习按压系数"
+            android:textSize="14sp"
+            android:textColor="#666666"
+            android:gravity="center"
+            android:layout_marginBottom="24dp" />
+
+        <!-- 状态卡片 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@drawable/card_bg"
+            android:padding="16dp"
+            android:layout_marginBottom="16dp">
+
+            <TextView
+                android:id="@+id/tvStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="状态：未启动"
+                android:textSize="16sp"
+                android:textColor="#333333"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvFactor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="按压系数：1.35"
+                android:textSize="14sp"
+                android:textColor="#666666"
+                android:layout_marginTop="8dp" />
+
+            <TextView
+                android:id="@+id/tvLastJump"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="上次跳跃：—"
+                android:textSize="14sp"
+                android:textColor="#666666"
+                android:layout_marginTop="4dp" />
+
+            <TextView
+                android:id="@+id/tvJumpCount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="已跳跃：0 次"
+                android:textSize="14sp"
+                android:textColor="#666666"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
+
+        <!-- 步骤 1：无障碍 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="① 开启无障碍服务（必须）"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btnAccessibility"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="打开无障碍设置"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#2EC4B6"
+            android:layout_marginBottom="16dp" />
+
+        <TextView
+            android:id="@+id/tvAccessibilityStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="无障碍：未开启"
+            android:textSize="13sp"
+            android:textColor="#E74C3C"
+            android:layout_marginBottom="20dp" />
+
+        <!-- 步骤 2：截屏权限 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="② 授予屏幕录制权限（必须）"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/btnScreenCapture"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="申请屏幕捕获权限"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#3498DB"
+            android:layout_marginBottom="16dp" />
+
+        <TextView
+            android:id="@+id/tvCaptureStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="截屏权限：未授予"
+            android:textSize="13sp"
+            android:textColor="#E74C3C"
+            android:layout_marginBottom="20dp" />
+
+        <!-- 系数微调 -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="③ 初始按压系数（可手动微调）"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="#333333"
+            android:layout_marginBottom="8dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
+
+            <Button
+                android:id="@+id/btnFactorDown"
+                android:layout_width="56dp"
+                android:layout_height="48dp"
+                android:text="−"
+                android:textSize="22sp"
+                android:backgroundTint="#95A5A6" />
+
+            <TextView
+                android:id="@+id/tvFactorValue"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="1.35"
+                android:textSize="22sp"
+                android:textStyle="bold"
+                android:gravity="center"
+                android:textColor="#FF6B35" />
+
+            <Button
+                android:id="@+id/btnFactorUp"
+                android:layout_width="56dp"
+                android:layout_height="48dp"
+                android:text="+"
+                android:textSize="22sp"
+                android:backgroundTint="#95A5A6" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="提示：跳过了就减小系数，跳不到就增大。运行中会自动学习。"
+            android:textSize="12sp"
+            android:textColor="#999999"
+            android:layout_marginBottom="24dp" />
+
+        <!-- 启动 / 停止 -->
+        <Button
+            android:id="@+id/btnStart"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="开始自动跳跃"
+            android:textSize="18sp"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#FF6B35"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnStop"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="停止"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#E74C3C"
+            android:enabled="false"
+            android:layout_marginBottom="12dp" />
+
+        <Button
+            android:id="@+id/btnTestPress"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="测试按压（屏幕中央 300ms）"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#7F8C8D"
+            android:layout_marginBottom="24dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="使用说明：\n1. 开启无障碍服务并授权屏幕捕获\n2. 打开微信「跳一跳」并进入游戏\n3. 回到本 App 点「开始自动跳跃」\n4. 切回游戏画面，助手会自动识别并跳跃\n\n注意：仅供学习研究，请遵守平台规则。"
+            android:textSize="12sp"
+            android:textColor="#888888"
+            android:lineSpacingExtra="4dp"
+            android:layout_marginBottom="16dp" />
+
+    </LinearLayout>
+</ScrollView>

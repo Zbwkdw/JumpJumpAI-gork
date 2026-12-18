@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.JumpJumpAI" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#FF6B35</item>
+        <item name="colorPrimaryVariant">#E85A2A</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#2EC4B6</item>
+        <item name="android:statusBarColor">#FF6B35</item>
+        <item name="android:windowBackground">#FFF8F5</item>
+    </style>
+</resources>
